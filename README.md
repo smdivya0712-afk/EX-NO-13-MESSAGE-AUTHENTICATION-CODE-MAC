@@ -26,9 +26,64 @@ To implement MESSAGE AUTHENTICATION CODE(MAC)
 
 ## Program:
 
+#include <stdio.h>
+#include <string.h>
 
+// Hash function H (DJB2)
+unsigned long generateHash(const char *str) {
+    unsigned long hash = 5381;
+    int c;
+
+    while ((c = *str++)) {
+        hash = ((hash << 5) + hash) + c;
+    }
+    return hash;
+}
+
+// Compute MAC = H(K || M)
+unsigned long computeMAC(const char *key, const char *message) {
+    char combined[256];
+
+    strcpy(combined, key);
+    strcat(combined, message);
+
+    return generateHash(combined);
+}
+
+int main() {
+    char key[100] = "DIVYA";
+    char message[100] = "DIVYA";
+    char receivedMsg[100];
+
+    printf("Name: DIVYA\n");
+
+    printf("Enter the message (M): ");
+    fgets(message, sizeof(message), stdin);
+    message[strcspn(message, "\n")] = '\0';
+
+    unsigned long senderMAC = computeMAC(key, message);
+
+    printf("Generated MAC (Hex): %lx\n", senderMAC);
+
+    printf("Enter the received message for verification: ");
+    fgets(receivedMsg, sizeof(receivedMsg), stdin);
+    receivedMsg[strcspn(receivedMsg, "\n")] = '\0';
+
+    unsigned long receiverMAC = computeMAC(key, receivedMsg);
+
+    printf("Computed MAC at Receiver (Hex): %lx\n", receiverMAC);
+
+    if (senderMAC == receiverMAC) {
+        printf("MAC Verified: Message is authentic and unchanged.\n");
+    } else {
+        printf("MAC Verification Failed: Message has been tampered with.\n");
+    }
+
+    return 0;
+}
 
 ## Output:
+<img width="1177" height="607" alt="image" src="https://github.com/user-attachments/assets/559c3d8e-47b8-49d1-bc8c-b6281f39a028" />
 
 
 ## Result:
