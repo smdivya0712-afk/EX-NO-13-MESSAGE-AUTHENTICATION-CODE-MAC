@@ -26,10 +26,9 @@ To implement MESSAGE AUTHENTICATION CODE(MAC)
 
 ## Program:
 
+
 #include <stdio.h>
 #include <string.h>
-
-// Hash function H (DJB2)
 unsigned long generateHash(const char *str) {
     unsigned long hash = 5381;
     int c;
@@ -39,8 +38,6 @@ unsigned long generateHash(const char *str) {
     }
     return hash;
 }
-
-// Compute MAC = H(K || M)
 unsigned long computeMAC(const char *key, const char *message) {
     char combined[256];
 
